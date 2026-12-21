@@ -1,0 +1,249 @@
+[
+  {
+    "query": "something to carry my phone and keys on a hot hike",
+    "top": "prod_7",
+    "confirmed": "prod_7",
+    "budget": 4500,
+    "days": 7,
+    "offer": "NO_PROMO",
+    "stockout": false,
+    "plan": {
+      "decision": "revalidate",
+      "sku": "prod_7",
+      "option": "shipping_standard",
+      "amount": 4449
+    },
+    "receipt": {
+      "order": "order_37f60e52ccb7",
+      "product": "Cargo Shorts",
+      "budget": 4500,
+      "quotes": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 4449,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 5149,
+          "fees": 1299
+        }
+      ],
+      "selected": "shipping_standard",
+      "totals": {
+        "items_base_amount": 3500,
+        "subtotal": 3500,
+        "tax": 350,
+        "fulfillment": 599,
+        "total": 4449
+      },
+      "status": "completed",
+      "trace": [
+        [
+          "POST",
+          "/checkout_sessions",
+          201,
+          "not_ready_for_payment"
+        ],
+        [
+          "POST",
+          "/checkout_sessions/{id}",
+          200,
+          "ready_for_payment"
+        ],
+        [
+          "POST",
+          "/checkout_sessions/{id}",
+          200,
+          "ready_for_payment"
+        ],
+        [
+          "POST",
+          "/checkout_sessions/{id}",
+          200,
+          "ready_for_payment"
+        ],
+        [
+          "POST",
+          "/agentic_commerce/delegate_payment",
+          201,
+          "delegated"
+        ],
+        [
+          "POST",
+          "/checkout_sessions/{id}/complete",
+          200,
+          "completed"
+        ],
+        [
+          "GET",
+          "/checkout_sessions/{id}",
+          200,
+          "completed"
+        ]
+      ]
+    }
+  },
+  {
+    "query": "a soft layer for chilly evenings",
+    "top": "prod_10",
+    "confirmed": "prod_10",
+    "budget": 6500,
+    "days": 3,
+    "offer": "DISCOUNT_15_PCT",
+    "stockout": false,
+    "plan": {
+      "decision": "revalidate",
+      "sku": "prod_10",
+      "option": "shipping_express",
+      "amount": 6441
+    },
+    "receipt": {
+      "order": "order_7a9c669f4729",
+      "product": "Lightweight Hoodie",
+      "budget": 6500,
+      "quotes": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 5741,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 6441,
+          "fees": 1299
+        }
+      ],
+      "selected": "shipping_express",
+      "totals": {
+        "items_base_amount": 5500,
+        "items_discount": 825,
+        "subtotal": 4675,
+        "tax": 467,
+        "fulfillment": 1299,
+        "total": 6441
+      },
+      "status": "completed",
+      "trace": [
+        [
+          "POST",
+          "/checkout_sessions",
+          201,
+          "not_ready_for_payment"
+        ],
+        [
+          "POST",
+          "/checkout_sessions/{id}",
+          200,
+          "ready_for_payment"
+        ],
+        [
+          "POST",
+          "/checkout_sessions/{id}",
+          200,
+          "ready_for_payment"
+        ],
+        [
+          "POST",
+          "/checkout_sessions/{id}",
+          200,
+          "ready_for_payment"
+        ],
+        [
+          "POST",
+          "/agentic_commerce/delegate_payment",
+          201,
+          "delegated"
+        ],
+        [
+          "POST",
+          "/checkout_sessions/{id}/complete",
+          200,
+          "completed"
+        ],
+        [
+          "GET",
+          "/checkout_sessions/{id}",
+          200,
+          "completed"
+        ]
+      ]
+    }
+  },
+  {
+    "query": "a soft layer for chilly evenings",
+    "top": "prod_10",
+    "confirmed": "prod_10",
+    "budget": 6500,
+    "days": 3,
+    "offer": "NO_PROMO",
+    "stockout": false,
+    "plan": {
+      "decision": "ask about budget"
+    }
+  },
+  {
+    "query": "something to carry my phone and keys on a hot hike",
+    "top": "prod_7",
+    "confirmed": "prod_7",
+    "budget": 4500,
+    "days": 7,
+    "offer": "NO_PROMO",
+    "stockout": true,
+    "plan": {
+      "decision": "ask about substitution"
+    }
+  },
+  {
+    "query": "something to carry my phone and keys on a hot hike",
+    "top": "prod_7",
+    "confirmed": "prod_7",
+    "budget": 4500,
+    "days": 2,
+    "offer": "NO_PROMO",
+    "stockout": false,
+    "plan": {
+      "decision": "ask about deadline"
+    }
+  },
+  {
+    "query": "formal shoes without laces",
+    "top": "prod_15",
+    "confirmed": "prod_16",
+    "budget": 12000,
+    "days": 7,
+    "offer": "NO_PROMO",
+    "stockout": false,
+    "plan": {
+      "decision": "confirm product"
+    }
+  },
+  {
+    "query": "something to carry my phone and keys on a hot hike",
+    "top": "prod_7",
+    "confirmed": null,
+    "budget": 4500,
+    "days": 7,
+    "offer": "NO_PROMO",
+    "stockout": false,
+    "plan": {
+      "decision": "confirm product"
+    }
+  },
+  {
+    "decision": "reconfirm price",
+    "sku": "prod_10",
+    "approved": 6441,
+    "current": 7349,
+    "budget": 8000,
+    "delegation_calls": 0
+  }
+]

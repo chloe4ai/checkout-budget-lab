@@ -1,43 +1,88 @@
-# Can a shopping assistant keep a delivery promise on budget?
+# From a shopping request to a verified order
 
-> “Send me the Classic Tee as fast as you can. Keep the total at or below $35, including tax and shipping.”
+**A developer lab for NVIDIA Retail Agentic Commerce Blueprint and RecSys Examples** · Independent project · Runs locally on a CPU
 
-A $25 tee looks affordable even with express delivery if the assistant overlooks tax and shipping. The merchant quotes **$40.49** for express. This small client asks the merchant to price every delivery option before it requests a payment token.
+> “Something to carry my phone and keys on a hot hike.”
 
-![A $25 shirt plus $2.50 tax costs $33.49 with standard shipping or $40.49 with express shipping.](quotes.svg)
+The catalog has cargo shorts. Semantic search ranked them **first**, keyword search ranked them **last**, and combining the two lists put them **eighth**. A reranker looking at five items never saw the shorts. Before training a better ranker, I changed what it could see.
 
-## One cart, three spending limits
+[Download the interactive replay](https://github.com/chloe4ai/checkout-budget-lab/raw/refs/heads/main/index.html) and open it locally. Try **Hiking**, **Chilly evenings**, then **Formal shoes**. The report runs offline and cannot place an order.
 
-| Spending limit | Decision | Delivery estimate | Checkout total | Result |
-| ---: | --- | --- | ---: | --- |
-| $35.00 | Standard | 5–7 business days | $33.49 | Completed with $1.51 left |
-| $41.00 | Express | 2–3 business days | $40.49 | Completed with $0.51 left |
-| $33.00 | Cancel | Neither option fits | — | Stopped before payment delegation |
+| If you have… | Start here |
+| --- | --- |
+| 1 minute | [Two orders and a stopped payment request](#two-orders-and-a-stopped-payment-request) |
+| 3 minutes | [Debug candidate interference in NVIDIA’s HSTU reference](#debugging-independent-candidates) |
+| 5 minutes | [Compare retrieval, reranking and supervised adaptation](#what-improved-retrieval) |
+| A Python environment | [Reproduce the experiments](#reproduce-the-experiments) |
 
-[Inspect both confirmed orders](orders.json) · [Inspect the canceled session](blocked.json) · [Read the client](run.py)
+## Two orders and a stopped payment request
 
-## Where the decision happens
+Both recorded journeys use the expanded candidate pool, an **explicit simulated shopper confirmation**, fresh merchant quotes, a one-time sandbox token, checkout completion and an independent order readback. The shopper supplies a budget and delivery deadline separately from the search text.
 
-1. Open a checkout session using the [NVIDIA Retail Agentic Commerce Blueprint](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce/tree/83c5f221baa8ec95bf4104d62b076c43199a13cd). Request each shipping option in turn and read the merchant's total in cents.
-2. Keep quotes at or below the spending limit. Choose the earliest latest-delivery date, breaking ties by cost. Cancel if none qualify.
-3. Re-select the winner because requesting a quote changes the session. Verify the amount again. Request a one-time sandbox payment token capped at that exact total.
-4. Complete checkout and fetch the session again. Check the order identifier, shipping choice, total and completed state. The runner also checks the one-cent boundary between $40.48 and $40.49.
+| Request | Constraints | What the merchant returned | Decision |
+| --- | --- | --- | --- |
+| Carry a phone and keys on a hike | $45 · 7 business days | Cargo Shorts · $35 + $3.50 tax + $5.99 delivery | Standard · **$44.49** |
+| A soft layer for chilly evenings | $65 · 3 business days | Lightweight Hoodie · $55 − $8.25 offer + $4.67 tax + $12.99 delivery | Express · **$64.41** |
+| Same hoodie, offer expires | $80 · $64.41 previously approved | New express total **$73.49** | Cancel and request confirmation · **0 token requests** |
 
-**Why re-select?** The last quote in this run was express. For the $35 shopper, the client had to switch the cart back to standard before requesting payment. Filtering a list of quotes alone would leave the wrong option in the merchant's cart.
+Why stop under budget? The shopper approved a specific quote. The remaining budget does not authorize a price increase. The test instruments the payment client so any attempt to delegate payment fails the test.
 
-## Reproduce locally
+[Eight recorded scenarios](missions.json) · [Checkout client](run.py) · [Decision policy](policy.py) · [Earlier shipping-only baseline](CHECKOUT.md)
 
-Use Git, uv and Python 3.12 on macOS or Linux. Run these commands from this repository.
+The 15% promotion is a controlled input to the Blueprint. The merchant computes the amounts. Stockout and consent are simulated fixtures. The merchant and payment applications run in-process with a temporary database. No live charges, customer data, shipping or post-purchase messages.
 
-```sh
+## Debugging independent candidates
+
+**Symptom** · A developer batches two independent candidate items after a shopper’s history. Changing candidate A changes B’s representation even when the history and B stay fixed.
+
+**Reproduction** · Run the PyTorch attention reference from NVIDIA’s [Hierarchical Sequential Transduction Unit (HSTU) example](https://github.com/NVIDIA/recsys-examples/blob/b0345f96ba356e24720faddec9aa87be40459764/examples/hstu/ops/pt_ops/pt_hstu_attention.py) on two histories of different lengths. Perturb only A’s value vector. Measure the largest absolute change in B’s output.
+
+| Operator input | Trials with a change in B | Seed 0 · max change |
+| --- | ---: | ---: |
+| Omit target counts, ordinary causal attention | 32 / 32 | 1.73189 |
+| Pass two targets per sequence, one candidate per group | 0 / 32 | 0.00000 |
+
+**Fix for this layout** · Supply `num_targets=torch.tensor([2, 2])` with `target_group_size=1`. The count excludes the history. For candidates that should interact, review the grouping semantics before applying this fix. Ordinary causal attention is expected to mix earlier tokens.
+
+**Check the fix** · B’s gradient with respect to A is zero. Its history gradient stays nonzero. Batched outputs agree with separate calls under the same sequence scaling. [Inspect all trials](attention.json) or [run the probe](hstu_probe.py).
+
+This is a separate integration diagnostic. The probe uses the pinned reference mask and attention math, with local PyTorch packing and padding in place of two FBGEMM layout operations. It uses synthetic tensors. The shopping search pipeline below does not use HSTU. No full HSTU training, accelerator throughput or production recommendation lift was measured.
+
+## What improved retrieval?
+
+17 Blueprint products · 24 hand-written English requests · one intended item per request. All methods use the same catalog text.
+
+| Method | Intended item first | In first three |
+| --- | ---: | ---: |
+| BM25 keyword scoring | 18 / 24 | 22 / 24 |
+| MiniLM semantic search | 20 / 24 | 23 / 24 |
+| Reciprocal rank fusion | 21 / 24 | 22 / 24 |
+| Cross-encoder on the first five fused candidates | 21 / 24 | 22 / 24 |
+| Same scorer, expanded candidate pool | **23 / 24** | **24 / 24** |
+| Expanded pool after scoring-head fine-tuning | 23 / 24 | 24 / 24 |
+
+**Change the inputs first.** Add the first three items from each retriever to the first five from fusion, then deduplicate. This costs 140 query–item pairs versus 120 across the sample. The two extra first-place matches were the cargo shorts and the hoodie. The controlled comparison filters the same frozen scores to each pool. [Query-level rankings](adaptation.json) · [Search and quote data](evaluation.json)
+
+**Test whether training helps.** I generated 51 training groups from product names and attributes, each with one target and three hard negatives. I froze the encoder and updated 384 scoring weights for 50 steps. Training loss fell from 0.00730 to 0.00052. First-place matches stayed at 23. I would keep the frozen scorer for the next trial. [Training code](adapt.py)
+
+**Inspect the miss.** “Formal shoes without laces” still put canvas sneakers above leather loafers. The simulated shopper confirms loafers, so the policy stops. A next experiment would collect preference pairs for explicit exclusions and compare against a structured attribute filter.
+
+These are exploratory results on the same small catalog. The development queries informed the pool design. They are distinct from the synthetic training prompts and are not a blind benchmark. A retailer would need independent queries, multiple acceptable labels, latency measurements and a controlled online test before drawing conclusions about conversion. This is supervised cross-encoder head tuning. No Nemotron, NeMo RL, generative model post-training or live NVIDIA inference endpoint was used.
+
+## Reproduce the experiments
+
+Tested with Python 3.12 on Apple silicon. Use a new checkout next to this repository, with Git, curl and uv available. The example installs the lab dependencies in the new checkout’s virtual environment. The first run downloads the model artifacts and pinned reference file into a sibling cache.
+
+```bash
 git clone https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce.git ../retail-blueprint
 git -C ../retail-blueprint checkout 83c5f221baa8ec95bf4104d62b076c43199a13cd
 (cd ../retail-blueprint && uv sync --frozen --python 3.12)
-../retail-blueprint/.venv/bin/python run.py ../retail-blueprint
+uv pip install --python ../retail-blueprint/.venv/bin/python -r requirements.txt
+bash reproduce.sh
 ```
 
-The script creates a temporary SQLite database and replaces the two local result files on success. Order identifiers change on every run. Each trace records the request method, route, response code and checkout state or delegation step.
+Open `index.html` locally. Each run refreshes the result files. Sandbox order identifiers change. The baseline places two additional test orders in a separate temporary database. The full run checks 544 policy boundaries, 32 attention trials, 24 search requests, eight shopping scenarios and four receipt readbacks. [Regression checks](verify.py)
 
-## Scope
+**Troubleshooting** · If the ranking results change, compare the pinned model files and query-level ranks before interpreting the totals. If the catalog changes, verify the Blueprint revision and recheck price fixtures. For an attention-only rerun after setup, use `../retail-blueprint/.venv/bin/python hstu_probe.py ../lab-assets/pt.py`.
 
-This independent demo runs the Blueprint's merchant and simulated payment applications in-process through FastAPI TestClient. It uses a synthetic shopper and a standard test card. Promotions are fixed at zero and the post-purchase callback is disabled. No live payment, shipment, model inference or GPU is involved. The shopper's request is represented by a numeric spending limit and a fixed speed preference. The client enforces that limit. The demo does not establish that a payment processor would enforce it independently.
+**Sources** · [NVIDIA Retail Agentic Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce/tree/83c5f221baa8ec95bf4104d62b076c43199a13cd) · [NVIDIA RecSys Examples](https://github.com/NVIDIA/recsys-examples/tree/b0345f96ba356e24720faddec9aa87be40459764) · [Sentence Transformers MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [MS MARCO cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2). Weights and upstream code are fetched separately with pinned revisions and file checksums.

@@ -1,0 +1,665 @@
+{
+  "metrics": {
+    "training_groups": 51,
+    "loss_before": 0.0073021333664655685,
+    "loss_after": 0.0005187373608350754,
+    "weight_change": 1.0163342952728271,
+    "shortlist": {
+      "first": 21,
+      "top3": 22,
+      "mrr": 0.896
+    },
+    "base": {
+      "first": 23,
+      "top3": 24,
+      "mrr": 0.979
+    },
+    "tuned": {
+      "first": 23,
+      "top3": 24,
+      "mrr": 0.979
+    }
+  },
+  "queries": [
+    {
+      "query": "a basic cotton crew neck for every day",
+      "label": "prod_1",
+      "shortlist": [
+        "prod_1",
+        "prod_4",
+        "prod_2",
+        "prod_12",
+        "prod_9"
+      ],
+      "base": [
+        "prod_1",
+        "prod_4",
+        "prod_2",
+        "prod_12",
+        "prod_9"
+      ],
+      "tuned": [
+        "prod_1",
+        "prod_4",
+        "prod_2",
+        "prod_12",
+        "prod_9"
+      ]
+    },
+    {
+      "query": "a slim undershirt that won't show at my neckline",
+      "label": "prod_2",
+      "shortlist": [
+        "prod_2",
+        "prod_5",
+        "prod_3",
+        "prod_1",
+        "prod_4"
+      ],
+      "base": [
+        "prod_2",
+        "prod_5",
+        "prod_3",
+        "prod_1",
+        "prod_4",
+        "prod_10"
+      ],
+      "tuned": [
+        "prod_2",
+        "prod_5",
+        "prod_3",
+        "prod_1",
+        "prod_4",
+        "prod_10"
+      ]
+    },
+    {
+      "query": "a top with bold printed artwork",
+      "label": "prod_3",
+      "shortlist": [
+        "prod_3",
+        "prod_15",
+        "prod_11",
+        "prod_14",
+        "prod_4"
+      ],
+      "base": [
+        "prod_3",
+        "prod_15",
+        "prod_11",
+        "prod_14",
+        "prod_12",
+        "prod_4"
+      ],
+      "tuned": [
+        "prod_3",
+        "prod_15",
+        "prod_11",
+        "prod_14",
+        "prod_12",
+        "prod_4"
+      ]
+    },
+    {
+      "query": "a luxury Pima shirt for the office",
+      "label": "prod_4",
+      "shortlist": [
+        "prod_4",
+        "prod_6",
+        "prod_3",
+        "prod_1",
+        "prod_2"
+      ],
+      "base": [
+        "prod_4",
+        "prod_6",
+        "prod_5",
+        "prod_3",
+        "prod_1",
+        "prod_2"
+      ],
+      "tuned": [
+        "prod_4",
+        "prod_6",
+        "prod_5",
+        "prod_3",
+        "prod_1",
+        "prod_2"
+      ]
+    },
+    {
+      "query": "indigo pants with five pockets",
+      "label": "prod_5",
+      "shortlist": [
+        "prod_5",
+        "prod_7",
+        "prod_6",
+        "prod_8",
+        "prod_12"
+      ],
+      "base": [
+        "prod_5",
+        "prod_7",
+        "prod_6",
+        "prod_8",
+        "prod_12"
+      ],
+      "tuned": [
+        "prod_5",
+        "prod_7",
+        "prod_6",
+        "prod_8",
+        "prod_12"
+      ]
+    },
+    {
+      "query": "smart casual trousers for work",
+      "label": "prod_6",
+      "shortlist": [
+        "prod_6",
+        "prod_16",
+        "prod_5",
+        "prod_7",
+        "prod_3"
+      ],
+      "base": [
+        "prod_6",
+        "prod_16",
+        "prod_5",
+        "prod_7",
+        "prod_3",
+        "prod_4"
+      ],
+      "tuned": [
+        "prod_6",
+        "prod_16",
+        "prod_5",
+        "prod_7",
+        "prod_3",
+        "prod_4"
+      ]
+    },
+    {
+      "query": "something to carry my phone and keys on a hot hike",
+      "label": "prod_7",
+      "shortlist": [
+        "prod_10",
+        "prod_17",
+        "prod_12",
+        "prod_16",
+        "prod_6"
+      ],
+      "base": [
+        "prod_7",
+        "prod_10",
+        "prod_17",
+        "prod_12",
+        "prod_15",
+        "prod_16",
+        "prod_6"
+      ],
+      "tuned": [
+        "prod_7",
+        "prod_10",
+        "prod_17",
+        "prod_12",
+        "prod_15",
+        "prod_16",
+        "prod_6"
+      ]
+    },
+    {
+      "query": "stretchy pants for yoga class",
+      "label": "prod_8",
+      "shortlist": [
+        "prod_8",
+        "prod_6",
+        "prod_5",
+        "prod_17",
+        "prod_1"
+      ],
+      "base": [
+        "prod_8",
+        "prod_6",
+        "prod_5",
+        "prod_17",
+        "prod_1"
+      ],
+      "tuned": [
+        "prod_8",
+        "prod_6",
+        "prod_5",
+        "prod_17",
+        "prod_1"
+      ]
+    },
+    {
+      "query": "a stonewashed trucker for fall",
+      "label": "prod_9",
+      "shortlist": [
+        "prod_9",
+        "prod_10",
+        "prod_4",
+        "prod_2",
+        "prod_1"
+      ],
+      "base": [
+        "prod_9",
+        "prod_10",
+        "prod_11",
+        "prod_4",
+        "prod_2",
+        "prod_1"
+      ],
+      "tuned": [
+        "prod_9",
+        "prod_10",
+        "prod_11",
+        "prod_4",
+        "prod_2",
+        "prod_1"
+      ]
+    },
+    {
+      "query": "something cozy with a zipper and a hood",
+      "label": "prod_10",
+      "shortlist": [
+        "prod_10",
+        "prod_11",
+        "prod_9",
+        "prod_15",
+        "prod_12"
+      ],
+      "base": [
+        "prod_10",
+        "prod_11",
+        "prod_9",
+        "prod_15",
+        "prod_12"
+      ],
+      "tuned": [
+        "prod_10",
+        "prod_11",
+        "prod_9",
+        "prod_15",
+        "prod_12"
+      ]
+    },
+    {
+      "query": "a wind resistant nylon jacket",
+      "label": "prod_11",
+      "shortlist": [
+        "prod_11",
+        "prod_9",
+        "prod_13",
+        "prod_2",
+        "prod_12"
+      ],
+      "base": [
+        "prod_11",
+        "prod_9",
+        "prod_13",
+        "prod_2",
+        "prod_10",
+        "prod_12"
+      ],
+      "tuned": [
+        "prod_11",
+        "prod_9",
+        "prod_13",
+        "prod_2",
+        "prod_10",
+        "prod_12"
+      ]
+    },
+    {
+      "query": "something woven to hold up my pants",
+      "label": "prod_12",
+      "shortlist": [
+        "prod_12",
+        "prod_6",
+        "prod_5",
+        "prod_10",
+        "prod_9"
+      ],
+      "base": [
+        "prod_12",
+        "prod_6",
+        "prod_5",
+        "prod_8",
+        "prod_10",
+        "prod_9"
+      ],
+      "tuned": [
+        "prod_12",
+        "prod_6",
+        "prod_5",
+        "prod_8",
+        "prod_10",
+        "prod_9"
+      ]
+    },
+    {
+      "query": "cut glare when I'm driving in the sun",
+      "label": "prod_13",
+      "shortlist": [
+        "prod_13",
+        "prod_10",
+        "prod_5",
+        "prod_7",
+        "prod_3"
+      ],
+      "base": [
+        "prod_13",
+        "prod_12",
+        "prod_10",
+        "prod_5",
+        "prod_4",
+        "prod_14",
+        "prod_7",
+        "prod_3"
+      ],
+      "tuned": [
+        "prod_13",
+        "prod_12",
+        "prod_10",
+        "prod_5",
+        "prod_4",
+        "prod_14",
+        "prod_7",
+        "prod_3"
+      ]
+    },
+    {
+      "query": "adjustable headwear for the ballpark",
+      "label": "prod_14",
+      "shortlist": [
+        "prod_14",
+        "prod_10",
+        "prod_12",
+        "prod_17",
+        "prod_8"
+      ],
+      "base": [
+        "prod_14",
+        "prod_10",
+        "prod_12",
+        "prod_17",
+        "prod_7",
+        "prod_8",
+        "prod_5"
+      ],
+      "tuned": [
+        "prod_14",
+        "prod_10",
+        "prod_12",
+        "prod_17",
+        "prod_7",
+        "prod_8",
+        "prod_5"
+      ]
+    },
+    {
+      "query": "white low tops for a city walk",
+      "label": "prod_15",
+      "shortlist": [
+        "prod_15",
+        "prod_17",
+        "prod_3",
+        "prod_2",
+        "prod_6"
+      ],
+      "base": [
+        "prod_15",
+        "prod_14",
+        "prod_17",
+        "prod_3",
+        "prod_2",
+        "prod_6"
+      ],
+      "tuned": [
+        "prod_15",
+        "prod_14",
+        "prod_17",
+        "prod_3",
+        "prod_2",
+        "prod_6"
+      ]
+    },
+    {
+      "query": "formal shoes without laces",
+      "label": "prod_16",
+      "shortlist": [
+        "prod_15",
+        "prod_16",
+        "prod_6",
+        "prod_17",
+        "prod_5"
+      ],
+      "base": [
+        "prod_15",
+        "prod_16",
+        "prod_6",
+        "prod_17",
+        "prod_5"
+      ],
+      "tuned": [
+        "prod_15",
+        "prod_16",
+        "prod_6",
+        "prod_17",
+        "prod_5"
+      ]
+    },
+    {
+      "query": "cushioned footwear for a ten mile run",
+      "label": "prod_17",
+      "shortlist": [
+        "prod_17",
+        "prod_15",
+        "prod_16",
+        "prod_8",
+        "prod_5"
+      ],
+      "base": [
+        "prod_17",
+        "prod_15",
+        "prod_16",
+        "prod_8",
+        "prod_5"
+      ],
+      "tuned": [
+        "prod_17",
+        "prod_15",
+        "prod_16",
+        "prod_8",
+        "prod_5"
+      ]
+    },
+    {
+      "query": "a plain regular fit t-shirt",
+      "label": "prod_1",
+      "shortlist": [
+        "prod_1",
+        "prod_2",
+        "prod_3",
+        "prod_4",
+        "prod_6"
+      ],
+      "base": [
+        "prod_1",
+        "prod_2",
+        "prod_3",
+        "prod_4",
+        "prod_6"
+      ],
+      "tuned": [
+        "prod_1",
+        "prod_2",
+        "prod_3",
+        "prod_4",
+        "prod_6"
+      ]
+    },
+    {
+      "query": "streetwear tee with a graphic",
+      "label": "prod_3",
+      "shortlist": [
+        "prod_3",
+        "prod_11",
+        "prod_4",
+        "prod_2",
+        "prod_1"
+      ],
+      "base": [
+        "prod_3",
+        "prod_11",
+        "prod_4",
+        "prod_2",
+        "prod_1"
+      ],
+      "tuned": [
+        "prod_3",
+        "prod_11",
+        "prod_4",
+        "prod_2",
+        "prod_1"
+      ]
+    },
+    {
+      "query": "a soft layer for chilly evenings",
+      "label": "prod_10",
+      "shortlist": [
+        "prod_2",
+        "prod_9",
+        "prod_11",
+        "prod_4",
+        "prod_3"
+      ],
+      "base": [
+        "prod_10",
+        "prod_2",
+        "prod_9",
+        "prod_11",
+        "prod_4",
+        "prod_3"
+      ],
+      "tuned": [
+        "prod_10",
+        "prod_2",
+        "prod_9",
+        "prod_11",
+        "prod_4",
+        "prod_3"
+      ]
+    },
+    {
+      "query": "protect my eyes from UV rays",
+      "label": "prod_13",
+      "shortlist": [
+        "prod_13",
+        "prod_14",
+        "prod_4",
+        "prod_6",
+        "prod_8"
+      ],
+      "base": [
+        "prod_13",
+        "prod_14",
+        "prod_4",
+        "prod_9",
+        "prod_6",
+        "prod_8"
+      ],
+      "tuned": [
+        "prod_13",
+        "prod_14",
+        "prod_4",
+        "prod_9",
+        "prod_6",
+        "prod_8"
+      ]
+    },
+    {
+      "query": "a snapback for sunny days",
+      "label": "prod_14",
+      "shortlist": [
+        "prod_14",
+        "prod_10",
+        "prod_11",
+        "prod_13",
+        "prod_2"
+      ],
+      "base": [
+        "prod_14",
+        "prod_7",
+        "prod_10",
+        "prod_11",
+        "prod_13",
+        "prod_2"
+      ],
+      "tuned": [
+        "prod_14",
+        "prod_7",
+        "prod_10",
+        "prod_11",
+        "prod_13",
+        "prod_2"
+      ]
+    },
+    {
+      "query": "leather slip ons for a wedding",
+      "label": "prod_16",
+      "shortlist": [
+        "prod_16",
+        "prod_12",
+        "prod_5",
+        "prod_2",
+        "prod_6"
+      ],
+      "base": [
+        "prod_16",
+        "prod_12",
+        "prod_11",
+        "prod_5",
+        "prod_15",
+        "prod_2",
+        "prod_6"
+      ],
+      "tuned": [
+        "prod_16",
+        "prod_12",
+        "prod_11",
+        "prod_5",
+        "prod_15",
+        "prod_2",
+        "prod_6"
+      ]
+    },
+    {
+      "query": "breathable mesh trainers",
+      "label": "prod_17",
+      "shortlist": [
+        "prod_17",
+        "prod_14",
+        "prod_1",
+        "prod_8",
+        "prod_7"
+      ],
+      "base": [
+        "prod_17",
+        "prod_14",
+        "prod_1",
+        "prod_8",
+        "prod_7"
+      ],
+      "tuned": [
+        "prod_17",
+        "prod_14",
+        "prod_1",
+        "prod_8",
+        "prod_7"
+      ]
+    }
+  ]
+}

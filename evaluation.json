@@ -1,0 +1,2258 @@
+{
+  "metrics": {
+    "BM25": {
+      "first": 18,
+      "top3": 22,
+      "mrr": 0.831
+    },
+    "MiniLM": {
+      "first": 20,
+      "top3": 23,
+      "mrr": 0.897
+    },
+    "Fusion": {
+      "first": 21,
+      "top3": 22,
+      "mrr": 0.907
+    },
+    "Reranked": {
+      "first": 21,
+      "top3": 22,
+      "mrr": 0.907
+    }
+  },
+  "queries": [
+    {
+      "query": "a basic cotton crew neck for every day",
+      "label": "prod_1",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_1",
+            "prod_4",
+            "prod_2"
+          ],
+          "candidates": [
+            "prod_1",
+            "prod_4",
+            "prod_2",
+            "prod_15",
+            "prod_6"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_1",
+            "prod_4",
+            "prod_2"
+          ],
+          "candidates": [
+            "prod_1",
+            "prod_4",
+            "prod_2",
+            "prod_9",
+            "prod_12"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_1",
+            "prod_4",
+            "prod_2"
+          ],
+          "candidates": [
+            "prod_1",
+            "prod_4",
+            "prod_2",
+            "prod_12",
+            "prod_9"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_1",
+            "prod_4",
+            "prod_2"
+          ],
+          "candidates": [
+            "prod_1",
+            "prod_4",
+            "prod_2",
+            "prod_12",
+            "prod_9"
+          ]
+        }
+      }
+    },
+    {
+      "query": "a slim undershirt that won't show at my neckline",
+      "label": "prod_2",
+      "results": {
+        "BM25": {
+          "rank": 3,
+          "top3": [
+            "prod_5",
+            "prod_3",
+            "prod_2"
+          ],
+          "candidates": [
+            "prod_5",
+            "prod_3",
+            "prod_2",
+            "prod_8",
+            "prod_9"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_2",
+            "prod_4",
+            "prod_10"
+          ],
+          "candidates": [
+            "prod_2",
+            "prod_4",
+            "prod_10",
+            "prod_1",
+            "prod_12"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_2",
+            "prod_4",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_2",
+            "prod_4",
+            "prod_3",
+            "prod_1",
+            "prod_5"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_2",
+            "prod_5",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_2",
+            "prod_5",
+            "prod_3",
+            "prod_1",
+            "prod_4"
+          ]
+        }
+      }
+    },
+    {
+      "query": "a top with bold printed artwork",
+      "label": "prod_3",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_3",
+            "prod_15",
+            "prod_12"
+          ],
+          "candidates": [
+            "prod_3",
+            "prod_15",
+            "prod_12",
+            "prod_11",
+            "prod_6"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_3",
+            "prod_4",
+            "prod_14"
+          ],
+          "candidates": [
+            "prod_3",
+            "prod_4",
+            "prod_14",
+            "prod_2",
+            "prod_10"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_3",
+            "prod_4",
+            "prod_14"
+          ],
+          "candidates": [
+            "prod_3",
+            "prod_4",
+            "prod_14",
+            "prod_11",
+            "prod_15"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_3",
+            "prod_15",
+            "prod_11"
+          ],
+          "candidates": [
+            "prod_3",
+            "prod_15",
+            "prod_11",
+            "prod_14",
+            "prod_4"
+          ]
+        }
+      }
+    },
+    {
+      "query": "a luxury Pima shirt for the office",
+      "label": "prod_4",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_4",
+            "prod_5",
+            "prod_6"
+          ],
+          "candidates": [
+            "prod_4",
+            "prod_5",
+            "prod_6",
+            "prod_7",
+            "prod_16"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_4",
+            "prod_1",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_4",
+            "prod_1",
+            "prod_3",
+            "prod_6",
+            "prod_2"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_4",
+            "prod_6",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_4",
+            "prod_6",
+            "prod_3",
+            "prod_1",
+            "prod_2"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_4",
+            "prod_6",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_4",
+            "prod_6",
+            "prod_3",
+            "prod_1",
+            "prod_2"
+          ]
+        }
+      }
+    },
+    {
+      "query": "indigo pants with five pockets",
+      "label": "prod_5",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_5",
+            "prod_6",
+            "prod_7"
+          ],
+          "candidates": [
+            "prod_5",
+            "prod_6",
+            "prod_7",
+            "prod_9",
+            "prod_8"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_5",
+            "prod_7",
+            "prod_6"
+          ],
+          "candidates": [
+            "prod_5",
+            "prod_7",
+            "prod_6",
+            "prod_12",
+            "prod_10"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_5",
+            "prod_6",
+            "prod_7"
+          ],
+          "candidates": [
+            "prod_5",
+            "prod_6",
+            "prod_7",
+            "prod_12",
+            "prod_8"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_5",
+            "prod_7",
+            "prod_6"
+          ],
+          "candidates": [
+            "prod_5",
+            "prod_7",
+            "prod_6",
+            "prod_8",
+            "prod_12"
+          ]
+        }
+      }
+    },
+    {
+      "query": "smart casual trousers for work",
+      "label": "prod_6",
+      "results": {
+        "BM25": {
+          "rank": 2,
+          "top3": [
+            "prod_16",
+            "prod_6",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_6",
+            "prod_4",
+            "prod_14",
+            "prod_15"
+          ]
+        },
+        "MiniLM": {
+          "rank": 2,
+          "top3": [
+            "prod_5",
+            "prod_6",
+            "prod_16"
+          ],
+          "candidates": [
+            "prod_5",
+            "prod_6",
+            "prod_16",
+            "prod_7",
+            "prod_12"
+          ]
+        },
+        "Fusion": {
+          "rank": 2,
+          "top3": [
+            "prod_16",
+            "prod_6",
+            "prod_5"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_6",
+            "prod_5",
+            "prod_7",
+            "prod_3"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_6",
+            "prod_16",
+            "prod_5"
+          ],
+          "candidates": [
+            "prod_6",
+            "prod_16",
+            "prod_5",
+            "prod_7",
+            "prod_3"
+          ]
+        }
+      }
+    },
+    {
+      "query": "something to carry my phone and keys on a hot hike",
+      "label": "prod_7",
+      "results": {
+        "BM25": {
+          "rank": 17,
+          "top3": [
+            "prod_16",
+            "prod_6",
+            "prod_10"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_6",
+            "prod_10",
+            "prod_17",
+            "prod_12"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_7",
+            "prod_10",
+            "prod_15"
+          ],
+          "candidates": [
+            "prod_7",
+            "prod_10",
+            "prod_15",
+            "prod_16",
+            "prod_17"
+          ]
+        },
+        "Fusion": {
+          "rank": 8,
+          "top3": [
+            "prod_16",
+            "prod_10",
+            "prod_17"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_10",
+            "prod_17",
+            "prod_6",
+            "prod_12"
+          ]
+        },
+        "Reranked": {
+          "rank": 8,
+          "top3": [
+            "prod_10",
+            "prod_17",
+            "prod_12"
+          ],
+          "candidates": [
+            "prod_10",
+            "prod_17",
+            "prod_12",
+            "prod_16",
+            "prod_6"
+          ]
+        }
+      }
+    },
+    {
+      "query": "stretchy pants for yoga class",
+      "label": "prod_8",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_8",
+            "prod_6",
+            "prod_17"
+          ],
+          "candidates": [
+            "prod_8",
+            "prod_6",
+            "prod_17",
+            "prod_11",
+            "prod_14"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_8",
+            "prod_5",
+            "prod_6"
+          ],
+          "candidates": [
+            "prod_8",
+            "prod_5",
+            "prod_6",
+            "prod_7",
+            "prod_12"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_8",
+            "prod_6",
+            "prod_17"
+          ],
+          "candidates": [
+            "prod_8",
+            "prod_6",
+            "prod_17",
+            "prod_5",
+            "prod_1"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_8",
+            "prod_6",
+            "prod_5"
+          ],
+          "candidates": [
+            "prod_8",
+            "prod_6",
+            "prod_5",
+            "prod_17",
+            "prod_1"
+          ]
+        }
+      }
+    },
+    {
+      "query": "a stonewashed trucker for fall",
+      "label": "prod_9",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_9",
+            "prod_10",
+            "prod_11"
+          ],
+          "candidates": [
+            "prod_9",
+            "prod_10",
+            "prod_11",
+            "prod_2",
+            "prod_12"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_9",
+            "prod_1",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_9",
+            "prod_1",
+            "prod_4",
+            "prod_17",
+            "prod_7"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_9",
+            "prod_4",
+            "prod_2"
+          ],
+          "candidates": [
+            "prod_9",
+            "prod_4",
+            "prod_2",
+            "prod_10",
+            "prod_1"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_9",
+            "prod_10",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_9",
+            "prod_10",
+            "prod_4",
+            "prod_2",
+            "prod_1"
+          ]
+        }
+      }
+    },
+    {
+      "query": "something cozy with a zipper and a hood",
+      "label": "prod_10",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_10",
+            "prod_11",
+            "prod_15"
+          ],
+          "candidates": [
+            "prod_10",
+            "prod_11",
+            "prod_15",
+            "prod_9",
+            "prod_12"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_10",
+            "prod_11",
+            "prod_9"
+          ],
+          "candidates": [
+            "prod_10",
+            "prod_11",
+            "prod_9",
+            "prod_12",
+            "prod_1"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_10",
+            "prod_11",
+            "prod_9"
+          ],
+          "candidates": [
+            "prod_10",
+            "prod_11",
+            "prod_9",
+            "prod_15",
+            "prod_12"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_10",
+            "prod_11",
+            "prod_9"
+          ],
+          "candidates": [
+            "prod_10",
+            "prod_11",
+            "prod_9",
+            "prod_15",
+            "prod_12"
+          ]
+        }
+      }
+    },
+    {
+      "query": "a wind resistant nylon jacket",
+      "label": "prod_11",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_11",
+            "prod_9",
+            "prod_13"
+          ],
+          "candidates": [
+            "prod_11",
+            "prod_9",
+            "prod_13",
+            "prod_12",
+            "prod_2"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_11",
+            "prod_10",
+            "prod_9"
+          ],
+          "candidates": [
+            "prod_11",
+            "prod_10",
+            "prod_9",
+            "prod_12",
+            "prod_1"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_11",
+            "prod_9",
+            "prod_12"
+          ],
+          "candidates": [
+            "prod_11",
+            "prod_9",
+            "prod_12",
+            "prod_13",
+            "prod_2"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_11",
+            "prod_9",
+            "prod_13"
+          ],
+          "candidates": [
+            "prod_11",
+            "prod_9",
+            "prod_13",
+            "prod_2",
+            "prod_12"
+          ]
+        }
+      }
+    },
+    {
+      "query": "something woven to hold up my pants",
+      "label": "prod_12",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_12",
+            "prod_6",
+            "prod_10"
+          ],
+          "candidates": [
+            "prod_12",
+            "prod_6",
+            "prod_10",
+            "prod_9",
+            "prod_16"
+          ]
+        },
+        "MiniLM": {
+          "rank": 5,
+          "top3": [
+            "prod_8",
+            "prod_5",
+            "prod_10"
+          ],
+          "candidates": [
+            "prod_8",
+            "prod_5",
+            "prod_10",
+            "prod_9",
+            "prod_12"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_12",
+            "prod_10",
+            "prod_9"
+          ],
+          "candidates": [
+            "prod_12",
+            "prod_10",
+            "prod_9",
+            "prod_6",
+            "prod_5"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_12",
+            "prod_6",
+            "prod_5"
+          ],
+          "candidates": [
+            "prod_12",
+            "prod_6",
+            "prod_5",
+            "prod_10",
+            "prod_9"
+          ]
+        }
+      }
+    },
+    {
+      "query": "cut glare when I'm driving in the sun",
+      "label": "prod_13",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_13",
+            "prod_5",
+            "prod_12"
+          ],
+          "candidates": [
+            "prod_13",
+            "prod_5",
+            "prod_12",
+            "prod_7",
+            "prod_8"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_13",
+            "prod_14",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_13",
+            "prod_14",
+            "prod_4",
+            "prod_3",
+            "prod_7"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_13",
+            "prod_7",
+            "prod_5"
+          ],
+          "candidates": [
+            "prod_13",
+            "prod_7",
+            "prod_5",
+            "prod_3",
+            "prod_10"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_13",
+            "prod_10",
+            "prod_5"
+          ],
+          "candidates": [
+            "prod_13",
+            "prod_10",
+            "prod_5",
+            "prod_7",
+            "prod_3"
+          ]
+        }
+      }
+    },
+    {
+      "query": "adjustable headwear for the ballpark",
+      "label": "prod_14",
+      "results": {
+        "BM25": {
+          "rank": 2,
+          "top3": [
+            "prod_5",
+            "prod_14",
+            "prod_7"
+          ],
+          "candidates": [
+            "prod_5",
+            "prod_14",
+            "prod_7",
+            "prod_8",
+            "prod_12"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_14",
+            "prod_17",
+            "prod_10"
+          ],
+          "candidates": [
+            "prod_14",
+            "prod_17",
+            "prod_10",
+            "prod_12",
+            "prod_8"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_14",
+            "prod_8",
+            "prod_12"
+          ],
+          "candidates": [
+            "prod_14",
+            "prod_8",
+            "prod_12",
+            "prod_17",
+            "prod_10"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_14",
+            "prod_10",
+            "prod_12"
+          ],
+          "candidates": [
+            "prod_14",
+            "prod_10",
+            "prod_12",
+            "prod_17",
+            "prod_8"
+          ]
+        }
+      }
+    },
+    {
+      "query": "white low tops for a city walk",
+      "label": "prod_15",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_15",
+            "prod_14",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_15",
+            "prod_14",
+            "prod_3",
+            "prod_4",
+            "prod_2"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_15",
+            "prod_6",
+            "prod_17"
+          ],
+          "candidates": [
+            "prod_15",
+            "prod_6",
+            "prod_17",
+            "prod_10",
+            "prod_3"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_15",
+            "prod_3",
+            "prod_17"
+          ],
+          "candidates": [
+            "prod_15",
+            "prod_3",
+            "prod_17",
+            "prod_6",
+            "prod_2"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_15",
+            "prod_17",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_15",
+            "prod_17",
+            "prod_3",
+            "prod_2",
+            "prod_6"
+          ]
+        }
+      }
+    },
+    {
+      "query": "formal shoes without laces",
+      "label": "prod_16",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_16",
+            "prod_17",
+            "prod_15"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_17",
+            "prod_15",
+            "prod_11",
+            "prod_1"
+          ]
+        },
+        "MiniLM": {
+          "rank": 2,
+          "top3": [
+            "prod_15",
+            "prod_16",
+            "prod_17"
+          ],
+          "candidates": [
+            "prod_15",
+            "prod_16",
+            "prod_17",
+            "prod_6",
+            "prod_5"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_16",
+            "prod_15",
+            "prod_17"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_15",
+            "prod_17",
+            "prod_6",
+            "prod_5"
+          ]
+        },
+        "Reranked": {
+          "rank": 2,
+          "top3": [
+            "prod_15",
+            "prod_16",
+            "prod_6"
+          ],
+          "candidates": [
+            "prod_15",
+            "prod_16",
+            "prod_6",
+            "prod_17",
+            "prod_5"
+          ]
+        }
+      }
+    },
+    {
+      "query": "cushioned footwear for a ten mile run",
+      "label": "prod_17",
+      "results": {
+        "BM25": {
+          "rank": 2,
+          "top3": [
+            "prod_15",
+            "prod_17",
+            "prod_16"
+          ],
+          "candidates": [
+            "prod_15",
+            "prod_17",
+            "prod_16",
+            "prod_11",
+            "prod_2"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_17",
+            "prod_8",
+            "prod_15"
+          ],
+          "candidates": [
+            "prod_17",
+            "prod_8",
+            "prod_15",
+            "prod_16",
+            "prod_7"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_17",
+            "prod_15",
+            "prod_16"
+          ],
+          "candidates": [
+            "prod_17",
+            "prod_15",
+            "prod_16",
+            "prod_5",
+            "prod_8"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_17",
+            "prod_15",
+            "prod_16"
+          ],
+          "candidates": [
+            "prod_17",
+            "prod_15",
+            "prod_16",
+            "prod_8",
+            "prod_5"
+          ]
+        }
+      }
+    },
+    {
+      "query": "a plain regular fit t-shirt",
+      "label": "prod_1",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_1",
+            "prod_3",
+            "prod_2"
+          ],
+          "candidates": [
+            "prod_1",
+            "prod_3",
+            "prod_2",
+            "prod_4",
+            "prod_9"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_1",
+            "prod_2",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_1",
+            "prod_2",
+            "prod_3",
+            "prod_6",
+            "prod_4"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_1",
+            "prod_2",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_1",
+            "prod_2",
+            "prod_3",
+            "prod_4",
+            "prod_6"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_1",
+            "prod_2",
+            "prod_3"
+          ],
+          "candidates": [
+            "prod_1",
+            "prod_2",
+            "prod_3",
+            "prod_4",
+            "prod_6"
+          ]
+        }
+      }
+    },
+    {
+      "query": "streetwear tee with a graphic",
+      "label": "prod_3",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_3",
+            "prod_11",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_3",
+            "prod_11",
+            "prod_4",
+            "prod_1",
+            "prod_2"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_3",
+            "prod_2",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_3",
+            "prod_2",
+            "prod_4",
+            "prod_1",
+            "prod_11"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_3",
+            "prod_4",
+            "prod_2"
+          ],
+          "candidates": [
+            "prod_3",
+            "prod_4",
+            "prod_2",
+            "prod_11",
+            "prod_1"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_3",
+            "prod_11",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_3",
+            "prod_11",
+            "prod_4",
+            "prod_2",
+            "prod_1"
+          ]
+        }
+      }
+    },
+    {
+      "query": "a soft layer for chilly evenings",
+      "label": "prod_10",
+      "results": {
+        "BM25": {
+          "rank": 16,
+          "top3": [
+            "prod_4",
+            "prod_2",
+            "prod_11"
+          ],
+          "candidates": [
+            "prod_4",
+            "prod_2",
+            "prod_11",
+            "prod_12",
+            "prod_5"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_10",
+            "prod_11",
+            "prod_9"
+          ],
+          "candidates": [
+            "prod_10",
+            "prod_11",
+            "prod_9",
+            "prod_2",
+            "prod_3"
+          ]
+        },
+        "Fusion": {
+          "rank": 7,
+          "top3": [
+            "prod_11",
+            "prod_2",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_11",
+            "prod_2",
+            "prod_4",
+            "prod_9",
+            "prod_3"
+          ]
+        },
+        "Reranked": {
+          "rank": 7,
+          "top3": [
+            "prod_2",
+            "prod_9",
+            "prod_11"
+          ],
+          "candidates": [
+            "prod_2",
+            "prod_9",
+            "prod_11",
+            "prod_4",
+            "prod_3"
+          ]
+        }
+      }
+    },
+    {
+      "query": "protect my eyes from UV rays",
+      "label": "prod_13",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_13",
+            "prod_9",
+            "prod_6"
+          ],
+          "candidates": [
+            "prod_13",
+            "prod_9",
+            "prod_6",
+            "prod_12",
+            "prod_8"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_13",
+            "prod_14",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_13",
+            "prod_14",
+            "prod_4",
+            "prod_8",
+            "prod_7"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_13",
+            "prod_14",
+            "prod_8"
+          ],
+          "candidates": [
+            "prod_13",
+            "prod_14",
+            "prod_8",
+            "prod_4",
+            "prod_6"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_13",
+            "prod_14",
+            "prod_4"
+          ],
+          "candidates": [
+            "prod_13",
+            "prod_14",
+            "prod_4",
+            "prod_6",
+            "prod_8"
+          ]
+        }
+      }
+    },
+    {
+      "query": "a snapback for sunny days",
+      "label": "prod_14",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_14",
+            "prod_10",
+            "prod_11"
+          ],
+          "candidates": [
+            "prod_14",
+            "prod_10",
+            "prod_11",
+            "prod_2",
+            "prod_12"
+          ]
+        },
+        "MiniLM": {
+          "rank": 3,
+          "top3": [
+            "prod_7",
+            "prod_13",
+            "prod_14"
+          ],
+          "candidates": [
+            "prod_7",
+            "prod_13",
+            "prod_14",
+            "prod_11",
+            "prod_1"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_14",
+            "prod_11",
+            "prod_10"
+          ],
+          "candidates": [
+            "prod_14",
+            "prod_11",
+            "prod_10",
+            "prod_2",
+            "prod_13"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_14",
+            "prod_10",
+            "prod_11"
+          ],
+          "candidates": [
+            "prod_14",
+            "prod_10",
+            "prod_11",
+            "prod_13",
+            "prod_2"
+          ]
+        }
+      }
+    },
+    {
+      "query": "leather slip ons for a wedding",
+      "label": "prod_16",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_16",
+            "prod_12",
+            "prod_11"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_12",
+            "prod_11",
+            "prod_2",
+            "prod_5"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_16",
+            "prod_15",
+            "prod_6"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_15",
+            "prod_6",
+            "prod_7",
+            "prod_12"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_16",
+            "prod_12",
+            "prod_6"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_12",
+            "prod_6",
+            "prod_5",
+            "prod_2"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_16",
+            "prod_12",
+            "prod_5"
+          ],
+          "candidates": [
+            "prod_16",
+            "prod_12",
+            "prod_5",
+            "prod_2",
+            "prod_6"
+          ]
+        }
+      }
+    },
+    {
+      "query": "breathable mesh trainers",
+      "label": "prod_17",
+      "results": {
+        "BM25": {
+          "rank": 1,
+          "top3": [
+            "prod_17",
+            "prod_14",
+            "prod_1"
+          ],
+          "candidates": [
+            "prod_17",
+            "prod_14",
+            "prod_1",
+            "prod_2",
+            "prod_3"
+          ]
+        },
+        "MiniLM": {
+          "rank": 1,
+          "top3": [
+            "prod_17",
+            "prod_8",
+            "prod_1"
+          ],
+          "candidates": [
+            "prod_17",
+            "prod_8",
+            "prod_1",
+            "prod_7",
+            "prod_14"
+          ]
+        },
+        "Fusion": {
+          "rank": 1,
+          "top3": [
+            "prod_17",
+            "prod_1",
+            "prod_14"
+          ],
+          "candidates": [
+            "prod_17",
+            "prod_1",
+            "prod_14",
+            "prod_8",
+            "prod_7"
+          ]
+        },
+        "Reranked": {
+          "rank": 1,
+          "top3": [
+            "prod_17",
+            "prod_14",
+            "prod_1"
+          ],
+          "candidates": [
+            "prod_17",
+            "prod_14",
+            "prod_1",
+            "prod_8",
+            "prod_7"
+          ]
+        }
+      }
+    }
+  ],
+  "catalog": {
+    "prod_1": {
+      "name": "Classic Tee",
+      "price": 2500,
+      "stock": 100,
+      "category": "t-shirts",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 3349,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 4049,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 2936,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 3636,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_2": {
+      "name": "V-Neck Tee",
+      "price": 2800,
+      "stock": 50,
+      "category": "t-shirts",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 3679,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 4379,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 3217,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 3917,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_3": {
+      "name": "Graphic Tee",
+      "price": 3200,
+      "stock": 200,
+      "category": "t-shirts",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 4119,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 4819,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 3591,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 4291,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_4": {
+      "name": "Premium Tee",
+      "price": 4500,
+      "stock": 25,
+      "category": "t-shirts",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 5549,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 6249,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 4806,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 5506,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_5": {
+      "name": "Classic Denim Jeans",
+      "price": 5900,
+      "stock": 75,
+      "category": "jeans",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 7089,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 7789,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 6115,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 6815,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_6": {
+      "name": "Khaki Chinos",
+      "price": 4500,
+      "stock": 60,
+      "category": "chinos",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 5549,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 6249,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 4806,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 5506,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_7": {
+      "name": "Cargo Shorts",
+      "price": 3500,
+      "stock": 90,
+      "category": "shorts",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 4449,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 5149,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 3871,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 4571,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_8": {
+      "name": "Athletic Joggers",
+      "price": 4200,
+      "stock": 45,
+      "category": "joggers",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 5219,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 5919,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 4526,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 5226,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_9": {
+      "name": "Denim Jacket",
+      "price": 7500,
+      "stock": 30,
+      "category": "jackets",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 8849,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 9549,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 7611,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 8311,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_10": {
+      "name": "Lightweight Hoodie",
+      "price": 5500,
+      "stock": 55,
+      "category": "hoodies",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 6649,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 7349,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 5741,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 6441,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_11": {
+      "name": "Bomber Jacket",
+      "price": 8900,
+      "stock": 20,
+      "category": "jackets",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 10389,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 11089,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 8920,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 9620,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_12": {
+      "name": "Canvas Belt",
+      "price": 1800,
+      "stock": 120,
+      "category": "belts",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 2579,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 3279,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 2282,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 2982,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_13": {
+      "name": "Classic Sunglasses",
+      "price": 2200,
+      "stock": 80,
+      "category": "eyewear",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 3019,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 3719,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 2656,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 3356,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_14": {
+      "name": "Baseball Cap",
+      "price": 1500,
+      "stock": 150,
+      "category": "hats",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 2249,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 2949,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 2001,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 2701,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_15": {
+      "name": "Canvas Sneakers",
+      "price": 4900,
+      "stock": 65,
+      "category": "sneakers",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 5989,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 6689,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 5180,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 5880,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_16": {
+      "name": "Leather Loafers",
+      "price": 8500,
+      "stock": 25,
+      "category": "loafers",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 9949,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 10649,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 8546,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 9246,
+          "fees": 1299
+        }
+      ]
+    },
+    "prod_17": {
+      "name": "Athletic Running Shoes",
+      "price": 9500,
+      "stock": 40,
+      "category": "athletic",
+      "NO_PROMO": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 11049,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 11749,
+          "fees": 1299
+        }
+      ],
+      "DISCOUNT_15_PCT": [
+        {
+          "option": "shipping_standard",
+          "shipping": "Standard Shipping",
+          "eta": "5-7 business days",
+          "amount": 9481,
+          "fees": 599
+        },
+        {
+          "option": "shipping_express",
+          "shipping": "Express Shipping",
+          "eta": "2-3 business days",
+          "amount": 10181,
+          "fees": 1299
+        }
+      ]
+    }
+  }
+}

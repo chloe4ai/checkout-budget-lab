@@ -23,6 +23,10 @@ if (
     raise SystemExit("Use the Blueprint revision in README.md")
 sys.path.insert(0, str(BLUEPRINT))
 sandbox = tempfile.TemporaryDirectory()
+missions_only = "--missions" in sys.argv
+models = (
+    Path(sys.argv[2]).resolve() if len(sys.argv) > 2 and not missions_only else None
+)
 os.chdir(sandbox.name)
 os.environ.update(
     MERCHANT_API_KEY=secrets.token_hex(),
@@ -54,7 +58,7 @@ def choose(quotes, cap):
     return min(eligible, key=lambda q: (q["latest"], q["amount"]), default=None)
 
 
-def checkout(m, p, cap):
+def checkout(m, p, cap, sku="prod_1", preview=False, expected_quote=None):
     trace = []
 
     def call(service, path, data=None, expected=200):
@@ -84,7 +88,7 @@ def checkout(m, p, cap):
         m,
         "/checkout_sessions",
         {
-            "items": [{"id": "prod_1", "quantity": 1}],
+            "items": [{"id": sku, "quantity": 1}],
             "buyer": {"first_name": "Demo", "email": "demo@example.com"},
             "fulfillment_address": {
                 "name": "Demo Shopper",
@@ -122,6 +126,12 @@ def checkout(m, p, cap):
                 "fees": totals["fulfillment"],
             }
         )
+    if preview:
+        for q in quotes:
+            del q["latest"]
+        cancelled = call(m, path + "/cancel", {})
+        check(cancelled["status"] == "canceled", "Preview remained open")
+        return quotes
     selected = choose(quotes, cap)
     if not selected:
         cancelled = call(m, path + "/cancel", {})
@@ -140,6 +150,11 @@ def checkout(m, p, cap):
         totals["subtotal"] + totals["tax"] + totals["fulfillment"] == amount,
         "Total mismatch",
     )
+    if expected_quote and (selected["option"], amount) != expected_quote:
+        check(
+            call(m, path + "/cancel", {})["status"] == "canceled", "Cancellation failed"
+        )
+        raise ValueError("Reprice required before delegation")
     expiry = datetime.now(UTC) + timedelta(minutes=10)
     token = call(
         p,
@@ -214,11 +229,25 @@ with (
     patch(
         "src.merchant.services.promotion.PromotionAgentClient.get_promotion_decision",
         return_value=fixed,
-    ),
+    ) as promo,
     patch("src.merchant.protocols.acp.api.routes.checkout.trigger_post_purchase_flow"),
     client(app, "MERCHANT_API_KEY") as m,
     client(payments, "PSP_API_KEY") as p,
 ):
+
+    def set_offer(sku, offer):
+        promo.return_value = PromotionDecisionOutput(
+            product_id=sku,
+            action=offer,
+            reason_codes=["HIGH_INVENTORY"] if offer != "NO_PROMO" else ["NO_URGENCY"],
+            reasoning="Controlled test offer",
+        )
+
+    if missions_only:
+        from missions import exercise
+
+        exercise(checkout, set_offer, m, p)
+        sys.exit(0)
     orders = [checkout(m, p, b) for b in (3500, 4100)]
     check(len({o["order"] for o in orders}) == 2, "Duplicate order")
     check(
@@ -240,3 +269,25 @@ with (
     (ROOT / "blocked.json").write_text(json.dumps(blocked, indent=2) + "\n")
     (ROOT / "orders.json").write_text(json.dumps(orders, indent=2) + "\n")
     print("Two orders read back. Third cart blocked.")
+
+    if models:
+        from search import evaluate
+        from src.data.product_catalog import PRODUCTS
+
+        report = evaluate(PRODUCTS, models)
+        print(report["metrics"])
+        catalog = {}
+        for product in PRODUCTS:
+            sku = product["id"]
+            record = {
+                "name": product["name"],
+                "price": product["price_cents"],
+                "stock": product["stock_count"],
+                "category": product["subcategory"],
+            }
+            for offer in ["NO_PROMO", "DISCOUNT_15_PCT"]:
+                set_offer(sku, offer)
+                record[offer] = checkout(m, p, 0, sku, preview=True)
+            catalog[sku] = record
+        report["catalog"] = catalog
+        (ROOT / "evaluation.json").write_text(json.dumps(report, indent=2) + "\n")

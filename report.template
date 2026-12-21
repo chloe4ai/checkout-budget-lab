@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retail lab · From search to checkout</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#132d30;background:#f4f5f0}main{max-width:1090px;margin:auto;padding:36px 24px}header{background:#102e31;color:#fff}header main{padding-block:44px}h1{font:normal clamp(36px,5vw,62px)/1.08 Georgia,serif;margin:22px 0 14px;letter-spacing:-1px}h2{font:normal 30px/1.16 Georgia,serif;margin:0 0 16px}p{margin:8px 0 14px}header p{max-width:735px;color:#c5dbd8}small,label{font-size:12px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}header small{color:#adf4a0}section{padding:26px;border:1px solid #dce3dc;border-radius:14px;background:white;margin-bottom:20px}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid #bdccc6;background:#fff;padding:9px 12px;border-radius:7px;max-width:100%}button:hover,button[aria-pressed=true]{background:#164f46;color:white}select{width:100%;margin:5px 0 14px}input{accent-color:#127061}input[type=range]{width:100%}.cols{display:grid;grid-template-columns:1.16fr 1fr;gap:26px}.tint{background:#e9f4ef;padding:18px;border-radius:9px}.bars{display:grid;grid-template-columns:125px 1fr 54px;align-items:center;gap:8px;font-size:14px}.track{background:#eef2ec;border-radius:4px}.bar{height:12px;background:#268171;border-radius:4px}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #dce3dc}.row b{text-align:right}.big{font:normal 36px Georgia,serif}.aside{font-size:14px;color:#496465}a{color:#12584d}summary{cursor:pointer;font-weight:bold}details{margin-top:15px}strong{color:#116653}#decision{font-size:21px;font-weight:650;line-height:1.3}#presets{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}footer{font-size:14px;margin-bottom:30px}@media(max-width:720px){.cols{grid-template-columns:1fr}section{padding:17px}main{padding:18px 12px}.bars{grid-template-columns:105px 1fr 48px}select{font-size:14px}header main{padding-block:26px}}
+</style>
+<header><main><small>Retail developer lab &nbsp; / &nbsp; NVIDIA Retail Agentic Commerce Blueprint</small>
+<h1>Can the shopper actually buy it?</h1><p>Follow a request from search to a confirmed order. Inspect where a good match gets dropped, what training changed, and when checkout should stop.</p></main></header>
+<main><section><div class="cols"><div><small>01 &nbsp; Candidate selection</small><h2>What the ranker gets to see</h2><div class="bars" id="bars"></div>
+<p class="aside">First-place matches against 24 manually labeled requests. A single label can miss valid alternatives.</p></div>
+<div class="tint"><small>Decision</small><h2>Keep both retrieval paths.</h2><p>Adding the top three results from each retriever rescued two first-place matches. Updating the scoring layer reduced training loss without winning another first-place match.</p><b>Next test</b> · Measure the additional scoring cost on a larger, independently labeled sample.</div></div></section>
+<section><small>02 &nbsp; Replay a query</small><h2>Where did the intended item go?</h2>
+<div id="presets"><button data-i="6">Hiking</button><button data-i="19">Chilly evenings</button><button data-i="15">Formal shoes</button></div>
+<label for="query">Shopper request</label><select id="query"></select>
+<div class="cols"><div id="ranks"></div><div class="tint"><small>Top candidates after expanding the pool</small><div id="top"></div><p id="finding"></p></div></div></section>
+<section><small>03 &nbsp; Simulate a decision</small><h2>Will the fastest option fit?</h2>
+<div class="cols"><div><label for="budget">All-in limit · <span id="limit"></span></label><input type="range" min="1000" max="13000" step="1" id="budget">
+<label for="deadline">Latest delivery</label><select id="deadline"><option value="7">7 business days</option><option value="3">3 business days</option><option value="2">2 business days</option></select>
+<p><input type="checkbox" id="sale"> <label for="sale">Apply a 15% test offer</label></p>
+<p><input type="checkbox" id="out"> <label for="out">Simulate a stockout</label></p>
+<p><input type="checkbox" id="confirmed"> <label for="confirmed">Shopper confirms the top item</label></p></div>
+<div class="tint"><small id="item"></small><div id="fees"></div><p id="decision" aria-live="polite"></p><p id="why" class="aside"></p></div></div>
+<p class="aside">Offline replay of merchant quotes. Changing these controls never places an order. The Python client rechecks the price before requesting a sandbox token.</p>
+<details><summary>Inspect the two recorded demo orders</summary><div id="receipts"></div></details></section>
+<section><small>04 &nbsp; Separate attention diagnostic</small><h2>Can one candidate change another?</h2>
+<div class="cols"><div><label for="seed">Random seed</label><select id="seed"></select><p>Change candidate A’s value vector. Measure the largest absolute change in B’s output.</p><div id="probe"></div></div>
+<div class="tint"><div class="big">32 / 32 isolated</div><p>Passing the per-shopper target counts to the NVIDIA reference operator isolates separately ranked candidates. The history gradient remains nonzero.</p><p class="aside">Synthetic tensors, two histories per seed. Local processor with two layout adapters. No full recommender training or accelerator benchmark.</p></div></div></section>
+<footer>Independent experiment · 17 catalog items · Synthetic shoppers · No customer data · <a href="https://github.com/chloe4ai/checkout-budget-lab">Code and methodology</a></footer></main>
+<script>
+const d=__DATA__,el=id=>document.getElementById(id),a=d.adaptation,e=d.evaluation,c=e.catalog,money=v=>'$'+(v/100).toFixed(2),nameOf=id=>c[id].name;
+const row=(k,v)=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>';
+const metrics={BM25:e.metrics.BM25,MiniLM:e.metrics.MiniLM,Fusion:e.metrics.Fusion,'Rerank five':a.metrics.shortlist,'Wider pool':a.metrics.base,'Tuned head':a.metrics.tuned};
+el('bars').innerHTML=Object.entries(metrics).map(([k,v])=>'<span>'+k+'</span><div class="track"><div class="bar" style="width:'+v.first/24*100+'%"></div></div><b>'+v.first+' / 24</b>').join('');
+a.queries.forEach((r,i)=>el('query').add(new Option(r.query,i)));
+function pick(i){
+el('query').value=i;document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===+i)));
+const x=a.queries[i],r=e.queries[i].results;
+el('ranks').innerHTML=row('Labeled item',nameOf(x.label))+['BM25','MiniLM','Fusion'].map(k=>row(k,'#'+r[k].rank)).join('')+row('Five-item shortlist',x.shortlist.includes(x.label)?'#'+(1+x.shortlist.indexOf(x.label)):'Missing');
+el('top').innerHTML=x.base.slice(0,3).map((v,j)=>row('#'+(j+1),nameOf(v)+(v===x.label?' ✓':''))).join('');
+el('finding').textContent=x.label!==x.base[0]?'The top choice misses the label. Confirm the product before proceeding.':x.shortlist.includes(x.label)?'The intended item was already available for scoring.':'The five-item shortlist lost the intended item. The wider pool recovered it.';
+el('budget').value=i==6?4500:i==19?6500:Math.ceil(c[x.base[0]].NO_PROMO[1].amount/100)*100;
+el('sale').checked=i==19;el('out').checked=false;el('deadline').value=i==19?3:7;el('confirmed').checked=i==6||i==19;replay()}
+function replay(){
+const p=c[a.queries[el('query').value].base[0]],cap=+el('budget').value,days=+el('deadline').value,opts=p[el('sale').checked?'DISCOUNT_15_PCT':'NO_PROMO'];
+el('limit').textContent=money(cap);el('item').textContent=p.name+' · '+money(p.price)+' list';
+el('fees').innerHTML=opts.map(o=>row(o.eta,money(o.amount))).join('');
+const timely=opts.filter(o=>parseInt(o.eta.split('-')[1])<=days),chosen=timely.filter(o=>o.amount<=cap).pop();
+const result=!el('confirmed').checked?['Confirm product','The shopper must approve the selected item.']:el('out').checked||!p.stock?['Ask about a substitute','The requested item is unavailable.']:!timely.length?['Confirm a later date','Even express delivery misses the deadline.']:!chosen?['Pause for budget approval','The lowest eligible total is '+money(Math.min(...timely.map(o=>o.amount))-cap)+' over budget.']:['Recheck '+chosen.shipping.toLowerCase(),money(cap-chosen.amount)+' left. Cancel and reconfirm if the merchant changes the price.'];
+el('decision').textContent=result[0];el('why').textContent=result[1]}
+el('query').onchange=()=>pick(+el('query').value);document.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));['budget','deadline','sale','out','confirmed'].forEach(k=>el(k).oninput=replay);
+el('receipts').innerHTML=d.missions.filter(r=>r.receipt).map(r=>row(r.receipt.product+' · '+r.receipt.order,money(r.receipt.totals.total)+' · '+r.receipt.status)).join('');
+d.attention.forEach(r=>el('seed').add(new Option('Seed '+r.seed,r.seed)));el('seed').onchange=()=>{let z=d.attention[el('seed').value];el('probe').innerHTML=row('Counts omitted',z.without_target_counts.toFixed(5))+row('Counts supplied',z.with_target_counts.toFixed(5))};el('seed').onchange();pick(6)
+</script></html>

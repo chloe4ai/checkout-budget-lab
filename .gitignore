@@ -1,0 +1,8 @@
+__pycache__/
+.env*
+*.db
+*.onnx
+*.safetensors
+.venv/
+.ruff_cache/
+.DS_Store
