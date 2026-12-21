@@ -6,7 +6,9 @@
 
 The catalog has cargo shorts. Semantic search ranked them **first**, keyword search ranked them **last**, and combining the two lists put them **eighth**. A reranker looking at five items never saw the shorts. Before training a better ranker, I changed what it could see.
 
-[Download the interactive replay](https://github.com/chloe4ai/checkout-budget-lab/raw/refs/heads/main/index.html) and open it locally. Try **Hiking**, **Chilly evenings**, then **Formal shoes**. The report runs offline and cannot place an order.
+**[Try the interactive demo](https://chloe4ai.github.io/checkout-budget-lab/)** · [Download for offline use](https://github.com/chloe4ai/checkout-budget-lab/raw/refs/heads/main/index.html)
+
+Select **Chilly evenings** and turn off the 15% offer. Watch how the same deadline and budget change the checkout decision. The demo replays recorded merchant quotes and cannot place an order.
 
 | If you have… | Start here |
 | --- | --- |
