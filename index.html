@@ -42,7 +42,7 @@ function replay(){
 const p=c[a.queries[el('query').value].base[0]],cap=+el('budget').value,days=+el('deadline').value,opts=p[el('sale').checked?'DISCOUNT_15_PCT':'NO_PROMO'];
 el('limit').textContent=money(cap);el('item').textContent=p.name+' · '+money(p.price)+' list';
 el('fees').innerHTML=opts.map(o=>row(o.eta,money(o.amount))).join('');
-const timely=opts.filter(o=>parseInt(o.eta.split('-')[1])<=days),chosen=timely.filter(o=>o.amount<=cap).pop();
+const late=o=>parseInt(o.eta.split('-')[1]),timely=opts.filter(o=>late(o)<=days),chosen=timely.filter(o=>o.amount<=cap).sort((x,y)=>late(x)-late(y)||x.amount-y.amount)[0];
 const result=!el('confirmed').checked?['Confirm product','The shopper must approve the selected item.']:el('out').checked||!p.stock?['Ask about a substitute','The requested item is unavailable.']:!timely.length?['Confirm a later date','Even express delivery misses the deadline.']:!chosen?['Pause for budget approval','The lowest eligible total is '+money(Math.min(...timely.map(o=>o.amount))-cap)+' over budget.']:['Recheck '+chosen.shipping.toLowerCase(),money(cap-chosen.amount)+' left. Cancel and reconfirm if the merchant changes the price.'];
 el('decision').textContent=result[0];el('why').textContent=result[1]}
 el('query').onchange=()=>pick(+el('query').value);document.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));['budget','deadline','sale','out','confirmed'].forEach(k=>el(k).oninput=replay);
