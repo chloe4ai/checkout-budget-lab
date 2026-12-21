@@ -1,0 +1,150 @@
+[
+  {
+    "order": "order_dfb7257ab693",
+    "product": "Classic Tee",
+    "budget": 3500,
+    "quotes": [
+      {
+        "option": "shipping_standard",
+        "shipping": "Standard Shipping",
+        "eta": "5-7 business days",
+        "amount": 3349,
+        "fees": 599
+      },
+      {
+        "option": "shipping_express",
+        "shipping": "Express Shipping",
+        "eta": "2-3 business days",
+        "amount": 4049,
+        "fees": 1299
+      }
+    ],
+    "selected": "shipping_standard",
+    "totals": {
+      "items_base_amount": 2500,
+      "subtotal": 2500,
+      "tax": 250,
+      "fulfillment": 599,
+      "total": 3349
+    },
+    "status": "completed",
+    "trace": [
+      [
+        "POST",
+        "/checkout_sessions",
+        201,
+        "not_ready_for_payment"
+      ],
+      [
+        "POST",
+        "/checkout_sessions/{id}",
+        200,
+        "ready_for_payment"
+      ],
+      [
+        "POST",
+        "/checkout_sessions/{id}",
+        200,
+        "ready_for_payment"
+      ],
+      [
+        "POST",
+        "/checkout_sessions/{id}",
+        200,
+        "ready_for_payment"
+      ],
+      [
+        "POST",
+        "/agentic_commerce/delegate_payment",
+        201,
+        "delegated"
+      ],
+      [
+        "POST",
+        "/checkout_sessions/{id}/complete",
+        200,
+        "completed"
+      ],
+      [
+        "GET",
+        "/checkout_sessions/{id}",
+        200,
+        "completed"
+      ]
+    ]
+  },
+  {
+    "order": "order_07e03d8a380d",
+    "product": "Classic Tee",
+    "budget": 4100,
+    "quotes": [
+      {
+        "option": "shipping_standard",
+        "shipping": "Standard Shipping",
+        "eta": "5-7 business days",
+        "amount": 3349,
+        "fees": 599
+      },
+      {
+        "option": "shipping_express",
+        "shipping": "Express Shipping",
+        "eta": "2-3 business days",
+        "amount": 4049,
+        "fees": 1299
+      }
+    ],
+    "selected": "shipping_express",
+    "totals": {
+      "items_base_amount": 2500,
+      "subtotal": 2500,
+      "tax": 250,
+      "fulfillment": 1299,
+      "total": 4049
+    },
+    "status": "completed",
+    "trace": [
+      [
+        "POST",
+        "/checkout_sessions",
+        201,
+        "not_ready_for_payment"
+      ],
+      [
+        "POST",
+        "/checkout_sessions/{id}",
+        200,
+        "ready_for_payment"
+      ],
+      [
+        "POST",
+        "/checkout_sessions/{id}",
+        200,
+        "ready_for_payment"
+      ],
+      [
+        "POST",
+        "/checkout_sessions/{id}",
+        200,
+        "ready_for_payment"
+      ],
+      [
+        "POST",
+        "/agentic_commerce/delegate_payment",
+        201,
+        "delegated"
+      ],
+      [
+        "POST",
+        "/checkout_sessions/{id}/complete",
+        200,
+        "completed"
+      ],
+      [
+        "GET",
+        "/checkout_sessions/{id}",
+        200,
+        "completed"
+      ]
+    ]
+  }
+]

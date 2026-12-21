@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="290" viewBox="0 0 940 290">
+<rect width="940" height="290" rx="18" fill="#112a31"/>
+<g font-family="Arial, sans-serif" fill="#f1faf6">
+<text x="34" y="47" font-size="25" font-weight="bold">What fits a $35 budget?</text>
+<g font-size="17">
+<text x="34" y="116">Standard</text><text x="34" y="190">Express</text>
+<path d="M160 108h375 M160 182h375" stroke="#bde7ed" stroke-width="37"/>
+<path d="M535 108h37.5 M535 182h37.5" stroke="#ffc77a" stroke-width="37"/>
+<path d="M572.5 108h89.85 M572.5 182h194.85" stroke="#52d6ad" stroke-width="37"/>
+<path d="M685 70v148" stroke="#fff" stroke-dasharray="5 4" stroke-width="2"/>
+<text x="685" y="57" text-anchor="middle">$35 limit</text>
+<text x="789" y="115" font-weight="bold">$33.49</text><text x="789" y="189" font-weight="bold">$40.49</text>
+<g font-size="16" fill="#112a31" text-anchor="middle"><text x="617" y="114">$5.99</text><text x="631" y="188">$12.99</text></g>
+<rect x="160" y="243" width="15" height="15" fill="#bde7ed"/><text x="185" y="257">Classic Tee · $25</text>
+<rect x="392" y="243" width="15" height="15" fill="#ffc77a"/><text x="417" y="257">Tax · $2.50</text>
+<rect x="573" y="243" width="15" height="15" fill="#52d6ad"/><text x="598" y="257">Shipping</text>
+</g></g></svg>

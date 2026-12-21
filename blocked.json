@@ -1,0 +1,30 @@
+{
+  "budget": 3300,
+  "status": "canceled",
+  "trace": [
+    [
+      "POST",
+      "/checkout_sessions",
+      201,
+      "not_ready_for_payment"
+    ],
+    [
+      "POST",
+      "/checkout_sessions/{id}",
+      200,
+      "ready_for_payment"
+    ],
+    [
+      "POST",
+      "/checkout_sessions/{id}",
+      200,
+      "ready_for_payment"
+    ],
+    [
+      "POST",
+      "/checkout_sessions/{id}/cancel",
+      200,
+      "canceled"
+    ]
+  ]
+}
